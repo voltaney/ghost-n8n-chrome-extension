@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Ghost Proofreader",
-  "version": "0.2.0",
+  "version": "1.0.0",
   "description": "Ghost CMS エディタの文章校正ツール",
   "permissions": ["activeTab", "scripting", "storage"],
   "host_permissions": ["<all_urls>"],
