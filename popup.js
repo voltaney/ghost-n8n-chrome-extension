@@ -94,16 +94,12 @@ runBtn.addEventListener("click", async () => {
       throw new Error(response.error);
     }
 
-    // n8n レスポンスのフィールド名はワークフローの出力に合わせて調整してください
-    const proofread =
-      response.data?.result ??
-      response.data?.text ??
-      response.data?.output ??
-      JSON.stringify(response.data, null, 2);
+    // n8n レスポンス: [{ "answer": "markdown" }] 形式
+    const markdown = response.data?.answer ?? JSON.stringify(response.data, null, 2);
 
-    resultEl.value = proofread;
-    resultArea.style.display = "block";
-    setStatus("完了しました。", "ok");
+    await chrome.storage.local.set({ lastResult: markdown });
+    await chrome.tabs.create({ url: chrome.runtime.getURL("result.html") });
+    setStatus("完了しました。別タブで結果を表示しています。", "ok");
   } catch (err) {
     setStatus("Webhook 送信エラー: " + err.message, "error");
   } finally {

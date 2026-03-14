@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <title>Ghost Proofreader - 推敲結果</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans JP", sans-serif;
+      background: #15171a;
+      color: #e0e0e0;
+      padding: 32px;
+      line-height: 1.7;
+    }
+
+    h1 {
+      font-size: 18px;
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 24px;
+      border-bottom: 1px solid #2a2d31;
+      padding-bottom: 12px;
+    }
+
+    /* diff ブロック外のテキスト */
+    .prose p {
+      margin-bottom: 12px;
+      color: #c8c8c8;
+    }
+
+    /* diff ブロック全体 */
+    .diff-block {
+      font-family: "Fira Code", "Cascadia Code", "Consolas", monospace;
+      font-size: 13px;
+      line-height: 1.6;
+      border: 1px solid #3a3d41;
+      border-radius: 6px;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+
+    .diff-line {
+      padding: 2px 16px;
+      white-space: pre-wrap;
+      word-break: break-all;
+    }
+
+    .diff-line.add  { background: #1e3a2f; color: #98c379; }
+    .diff-line.del  { background: #3a1e1e; color: #e06c75; }
+    .diff-line.hunk { background: #1e2a3a; color: #61afef; }
+    .diff-line.ctx  { background: #1e2023; color: #abb2bf; }
+
+    #error {
+      color: #e06c75;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <h1>📝 推敲結果</h1>
+  <div id="content"></div>
+  <script src="result.js"></script>
+</body>
+</html>
