@@ -74,27 +74,32 @@ runBtn.addEventListener("click", async () => {
     return;
   }
 
-  // 2. n8n Webhook へ送信し、レスポンスを待つ
+  // 2. n8n Webhook へ送信し、レスポンスを待つ（background.js 経由で CORS バイパス）
   setStatus("n8n へ送信中…");
   try {
-    const res = await fetch(webhookUrl, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ text: extractResult.text }),
+    const response = await new Promise((resolve, reject) => {
+      chrome.runtime.sendMessage(
+        { type: "FETCH_WEBHOOK", webhookUrl, text: extractResult.text },
+        (res) => {
+          if (chrome.runtime.lastError) {
+            reject(new Error(chrome.runtime.lastError.message));
+          } else {
+            resolve(res);
+          }
+        }
+      );
     });
 
-    if (!res.ok) {
-      throw new Error(`HTTP ${res.status} ${res.statusText}`);
+    if (!response.ok) {
+      throw new Error(response.error);
     }
-
-    const data = await res.json();
 
     // n8n レスポンスのフィールド名はワークフローの出力に合わせて調整してください
     const proofread =
-      data?.result ??
-      data?.text ??
-      data?.output ??
-      JSON.stringify(data, null, 2);
+      response.data?.result ??
+      response.data?.text ??
+      response.data?.output ??
+      JSON.stringify(response.data, null, 2);
 
     resultEl.value = proofread;
     resultArea.style.display = "block";
