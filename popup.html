@@ -29,21 +29,20 @@
       margin-bottom: 4px;
     }
 
-    input[type="url"] {
-      width: 100%;
-      padding: 7px 10px;
-      background: #2a2d31;
-      border: 1px solid #3a3d41;
-      border-radius: 5px;
-      color: #e0e0e0;
-      font-size: 12px;
+    #settings-link {
+      display: block;
+      font-size: 11px;
+      color: #6c8ebf;
+      text-decoration: none;
       margin-bottom: 12px;
-      outline: none;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 0;
+      text-align: left;
     }
 
-    input[type="url"]:focus {
-      border-color: #6c8ebf;
-    }
+    #settings-link:hover { text-decoration: underline; }
 
     button#run-btn {
       width: 100%;
@@ -98,8 +97,7 @@
 <body>
   <h1>📝 Ghost Proofreader</h1>
 
-  <label for="webhook-url">n8n Webhook URL</label>
-  <input type="url" id="webhook-url" placeholder="https://your-n8n.example.com/webhook/..." />
+  <button id="settings-link">⚙️ Webhook URL を設定する</button>
 
   <button id="run-btn">推敲する</button>
 

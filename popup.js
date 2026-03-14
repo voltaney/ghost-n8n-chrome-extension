@@ -1,20 +1,16 @@
 "use strict";
 
-const webhookInput = document.getElementById("webhook-url");
-const runBtn       = document.getElementById("run-btn");
-const statusEl     = document.getElementById("status");
-const resultArea   = document.getElementById("result-area");
-const resultEl     = document.getElementById("result");
+const runBtn = document.getElementById("run-btn");
+const settingsBtn = document.getElementById("settings-link");
+const statusEl = document.getElementById("status");
+const resultArea = document.getElementById("result-area");
+const resultEl = document.getElementById("result");
 
 // ----------------------------------------
-// Webhook URL を storage から復元
+// 設定ページを開く
 // ----------------------------------------
-chrome.storage.local.get("webhookUrl", ({ webhookUrl }) => {
-  if (webhookUrl) webhookInput.value = webhookUrl;
-});
-
-webhookInput.addEventListener("change", () => {
-  chrome.storage.local.set({ webhookUrl: webhookInput.value.trim() });
+settingsBtn.addEventListener("click", () => {
+  chrome.runtime.openOptionsPage();
 });
 
 // ----------------------------------------
@@ -34,10 +30,11 @@ function setLoading(loading) {
 // メイン処理
 // ----------------------------------------
 runBtn.addEventListener("click", async () => {
-  const webhookUrl = webhookInput.value.trim();
+  // Webhook URL を storage から取得
+  const { webhookUrl } = await chrome.storage.local.get("webhookUrl");
 
   if (!webhookUrl) {
-    setStatus("Webhook URL を入力してください。", "error");
+    setStatus("先に設定画面で Webhook URL を登録してください。", "error");
     return;
   }
 
@@ -48,12 +45,23 @@ runBtn.addEventListener("click", async () => {
   // 1. アクティブタブでテキスト抽出
   let extractResult;
   try {
-    const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+    const [tab] = await chrome.tabs.query({
+      active: true,
+      currentWindow: true,
+    });
     const [{ result }] = await chrome.scripting.executeScript({
       target: { tabId: tab.id },
       files: ["content.js"],
     });
     extractResult = result;
+    if (extractResult?.text) {
+      // メインページのコンソールに出力
+      await chrome.scripting.executeScript({
+        target: { tabId: tab.id },
+        func: (text) => console.log("[Ghost Proofreader] 抽出テキスト:\n" + text),
+        args: [extractResult.text],
+      });
+    }
   } catch (err) {
     setStatus("スクリプト注入に失敗しました: " + err.message, "error");
     setLoading(false);
@@ -81,9 +89,12 @@ runBtn.addEventListener("click", async () => {
 
     const data = await res.json();
 
-    // n8n レスポンスのテキストを取り出す
-    // フィールド名は n8n ワークフローの出力に合わせて調整してください
-    const proofread = data?.result ?? data?.text ?? data?.output ?? JSON.stringify(data, null, 2);
+    // n8n レスポンスのフィールド名はワークフローの出力に合わせて調整してください
+    const proofread =
+      data?.result ??
+      data?.text ??
+      data?.output ??
+      JSON.stringify(data, null, 2);
 
     resultEl.value = proofread;
     resultArea.style.display = "block";
