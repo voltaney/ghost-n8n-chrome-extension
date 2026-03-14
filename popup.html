@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ghost Proofreader</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #15171a;
+      color: #e0e0e0;
+      width: 340px;
+      padding: 16px;
+    }
+
+    h1 {
+      font-size: 14px;
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 12px;
+    }
+
+    label {
+      display: block;
+      font-size: 11px;
+      color: #888;
+      margin-bottom: 4px;
+    }
+
+    input[type="url"] {
+      width: 100%;
+      padding: 7px 10px;
+      background: #2a2d31;
+      border: 1px solid #3a3d41;
+      border-radius: 5px;
+      color: #e0e0e0;
+      font-size: 12px;
+      margin-bottom: 12px;
+      outline: none;
+    }
+
+    input[type="url"]:focus {
+      border-color: #6c8ebf;
+    }
+
+    button#run-btn {
+      width: 100%;
+      padding: 9px;
+      background: #6c8ebf;
+      color: #fff;
+      border: none;
+      border-radius: 5px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    button#run-btn:hover:not(:disabled) { background: #5a7db0; }
+    button#run-btn:disabled { background: #3a3d41; color: #666; cursor: default; }
+
+    #status {
+      font-size: 12px;
+      min-height: 18px;
+      margin-top: 10px;
+      color: #888;
+    }
+
+    #status.error { color: #e06c75; }
+    #status.ok    { color: #98c379; }
+
+    #result-area {
+      display: none;
+      margin-top: 10px;
+    }
+
+    #result-area label {
+      margin-bottom: 4px;
+    }
+
+    textarea#result {
+      width: 100%;
+      height: 200px;
+      padding: 8px 10px;
+      background: #2a2d31;
+      border: 1px solid #3a3d41;
+      border-radius: 5px;
+      color: #e0e0e0;
+      font-size: 12px;
+      line-height: 1.6;
+      resize: vertical;
+      outline: none;
+    }
+  </style>
+</head>
+<body>
+  <h1>📝 Ghost Proofreader</h1>
+
+  <label for="webhook-url">n8n Webhook URL</label>
+  <input type="url" id="webhook-url" placeholder="https://your-n8n.example.com/webhook/..." />
+
+  <button id="run-btn">推敲する</button>
+
+  <div id="status"></div>
+
+  <div id="result-area">
+    <label for="result">推敲結果</label>
+    <textarea id="result" readonly></textarea>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
