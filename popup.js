@@ -75,7 +75,7 @@ runBtn.addEventListener("click", async () => {
   }
 
   // 2. n8n Webhook へ送信し、レスポンスを待つ（background.js 経由で CORS バイパス）
-  setStatus("n8n へ送信中…");
+  setStatus("n8n の結果を待機中…");
   try {
     const response = await new Promise((resolve, reject) => {
       chrome.runtime.sendMessage(
